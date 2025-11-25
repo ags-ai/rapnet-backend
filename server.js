@@ -17,7 +17,7 @@ const SHOPIFY_STORE = process.env.SHOPIFY_STORE;
 const SHOPIFY_ADMIN_TOKEN = process.env.SHOPIFY_ADMIN_TOKEN;
 
 async function getRapnetToken() {
-  const resp = await fetch("https://api.rapnet.com/auth/token", {
+  const resp = await fetch("https://instantinventory.rapnet.com/api/auth", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -32,7 +32,7 @@ async function getRapnetToken() {
 app.get('/diamonds', async (req, res) => {
   try {
     const token = await getRapnetToken();
-    const resp = await fetch("https://api.rapnet.com/diamonds/search", {
+    const resp = await fetch("https://instantinventory.rapnet.com/api/diamond/list", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${token}`,
